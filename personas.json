@@ -1,4 +1,4 @@
-[
+[{"id":"salma","platform":"web","profile":"HR manager, 41, reads Arabic right to left, hires for a factory in Damietta and checks the site on her phone between interviews.","goal":"Understand what the system does, whether it handles Egyptian payroll and attendance, and how to ask for a demo, without leaving the public pages.","locale":"ar-EG","geo":[31.4165,31.8133],"device":{"name":"Galaxy S24, Chrome (Chromium)","emulate":"Galaxy S24","theme":"light"}},
   {
     "id": "anna",
     "platform": "android",
