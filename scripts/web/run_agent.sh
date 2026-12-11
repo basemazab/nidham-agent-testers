@@ -45,3 +45,8 @@ python3 scripts/agent_status.py results/agent-output.json results/agent-errors.t
 stop_browser
 trap - EXIT
 echo "Agent finished (exit $CODE), $(find "results/$PERSONA" -type f | wc -l) files"
+#
+echo "--- agent-errors.txt ---"; tail -n 60 "results/$PERSONA/agent-errors.txt" 2>/dev/null || true
+echo "--- files ---"; find "results/$PERSONA" -type f -printf "%p %s\n" | sort || true
+echo "--- agent-output head ---"; head -c 2000 "results/$PERSONA/agent-output.json" 2>/dev/null || true
+exit "$CODE"
