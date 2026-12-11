@@ -559,3 +559,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
+      - {name: "Print agent output", if: always(), run: "echo === agent-output.json ===; head -c 20000 results/*/agent-output.json || true; echo; echo === files ===; ls -lR results"}
