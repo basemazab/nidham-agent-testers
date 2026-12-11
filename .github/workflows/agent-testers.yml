@@ -560,3 +560,4 @@ jobs:
         if: always()
         with: { name: "results-${{ matrix.persona }}", path: results.enc/, retention-days: 14 }
       - {name: "Print agent output", if: always(), run: "echo === agent-output.json ===; head -c 20000 results/*/agent-output.json || true; echo; echo === files ===; ls -lR results"}
+      - {name: "Summary: agent errors", if: always(), run: "echo **agent-errors.txt** >> $GITHUB_STEP_SUMMARY; tail -n 200 results/*/agent-errors.txt >> $GITHUB_STEP_SUMMARY 2>/dev/null || true; echo >> $GITHUB_STEP_SUMMARY; echo **agent-output.json head** >> $GITHUB_STEP_SUMMARY; head -c 4000 results/*/agent-output.json >> $GITHUB_STEP_SUMMARY 2>/dev/null || true"}
