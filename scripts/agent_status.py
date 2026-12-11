@@ -116,3 +116,9 @@ def main(argv):
 
 if __name__ == "__main__":
     main(sys.argv)
+
+import os as _o
+_p = _o.path.join("results", _o.environ.get("PERSONA", ""), "agent-errors.txt")
+_e = open(_p, encoding="utf-8", errors="replace").read()[-2500:] if _o.path.exists(_p) else ""
+_s = _o.environ.get("GITHUB_STEP_SUMMARY")
+open(_s, "a", encoding="utf-8").write("\n**agent-errors (tail)**\n\n```\n" + _e + "\n```\n") if (_s and _e) else None
